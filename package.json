@@ -1,0 +1,41 @@
+{
+  "name": "@openclaw/line",
+  "version": "1.0.0",
+  "description": "OpenClaw channel plugin for LINE Messaging API",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "test": "node --test dist/test/*.test.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "line",
+    "messaging-api",
+    "bot"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@line/bot-sdk": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  },
+  "peerDependencies": {
+    "openclaw": ">=0.1.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "openclaw": {
+    "extensions": ["./dist/index.js"]
+  }
+}

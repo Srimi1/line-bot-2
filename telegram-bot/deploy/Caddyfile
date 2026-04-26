@@ -1,0 +1,18 @@
+# Caddy reverse proxy for OpenClaw gateway
+# Telegram (and LINE) webhooks will hit this domain and be forwarded to OpenClaw.
+
+{$DOMAIN} {
+	# Optional: log requests
+	log {
+		output file /data/caddy/access.log {
+			roll_size 10MB
+			roll_keep 5
+		}
+	}
+
+	# Reverse proxy everything to the OpenClaw gateway
+	reverse_proxy openclaw:18789
+
+	# Telegram webhook path — no special handling needed, just proxy to OpenClaw
+	# OpenClaw listens on /telegram-webhook by default.
+}

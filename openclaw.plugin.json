@@ -1,0 +1,58 @@
+{
+  "id": "line",
+  "name": "LINE Channel",
+  "description": "OpenClaw channel plugin for LINE Messaging API",
+  "version": "1.0.0",
+  "kind": "channel",
+  "channels": ["line"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "channelAccessToken": {
+        "type": "string",
+        "description": "LINE channel access token"
+      },
+      "channelSecret": {
+        "type": "string",
+        "description": "LINE channel secret"
+      },
+      "dmPolicy": {
+        "type": "string",
+        "enum": ["pairing", "open", "allowlist"],
+        "default": "pairing",
+        "description": "DM policy for unknown users/groups"
+      },
+      "allowedIds": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Allowed LINE IDs when dmPolicy is allowlist"
+      },
+      "pairingStatePath": {
+        "type": "string",
+        "default": "./data/pairings.json",
+        "description": "Path to local pairing state file"
+      },
+      "webhookPath": {
+        "type": "string",
+        "default": "/line/webhook",
+        "description": "Webhook route path"
+      }
+    },
+    "required": ["channelAccessToken", "channelSecret"]
+  },
+  "uiHints": {
+    "channelAccessToken": {
+      "label": "Channel Access Token",
+      "sensitive": true
+    },
+    "channelSecret": {
+      "label": "Channel Secret",
+      "sensitive": true
+    },
+    "dmPolicy": {
+      "label": "DM Policy",
+      "help": "pairing = require approval, open = allow all, allowlist = only allowedIds"
+    }
+  }
+}

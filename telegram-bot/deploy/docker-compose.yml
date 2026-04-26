@@ -1,0 +1,49 @@
+# OpenClaw Gateway + Caddy (HTTPS)
+# 
+# Usage:
+#   1. Copy your ~/.openclaw config dir to ./openclaw-data on the VPS
+#   2. Update openclaw.cloud.json with your webhookUrl and webhookSecret
+#   3. Set DOMAIN in the Caddyfile or as an env var
+#   4. docker compose up -d
+#
+# The gateway will persist config in ./openclaw-data
+
+services:
+  openclaw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openclaw-gateway
+    restart: unless-stopped
+    volumes:
+      - ./openclaw-data:/home/node/.openclaw
+    ports:
+      - "127.0.0.1:18789:18789"
+    environment:
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:18789/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: openclaw-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    environment:
+      - DOMAIN=${DOMAIN:-your-domain.com}
+    depends_on:
+      - openclaw
+
+volumes:
+  caddy-data:
+  caddy-config:

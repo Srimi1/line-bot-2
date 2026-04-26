@@ -1,0 +1,43 @@
+{
+  "_comment": "EXAMPLE: Cloud deployment config for OpenClaw gateway.
+    Copy the contents of your current ~/.openclaw/openclaw.json here,
+    then ADD the webhookUrl and webhookSecret fields to channels.telegram.
+    Also update gateway.bind to 'lan' so it accepts external connections.
+  ",
+  "channels": {
+    "telegram": {
+      "botToken": "__OPENCLAW_REDACTED__",
+      "enabled": true,
+      "webhookUrl": "https://YOUR-DOMAIN.COM/telegram-webhook",
+      "webhookSecret": "generate-a-random-secret-here",
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist",
+      "groups": {
+        "*": {
+          "requireMention": true
+        }
+      }
+    },
+    "line": {
+      "enabled": true,
+      "channelAccessToken": "YOUR_TOKEN",
+      "channelSecret": "YOUR_SECRET",
+      "dmPolicy": "pairing"
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "bind": "lan",
+    "auth": {
+      "mode": "token",
+      "token": "generate-a-strong-random-token"
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "nvidia/meta/llama-3.3-70b-instruct"
+      }
+    }
+  }
+}
